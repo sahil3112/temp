@@ -18,8 +18,9 @@ cat >> /etc/hosts <<EOF
 # BEGIN globomantics-ssrf-lab
 $PARTNER_IP $PARTNER_HOST
 $EXTERNAL_IP $EXTERNAL_HOST
+$INTERNAL_IP $INTERNAL_HOST
 # END globomantics-ssrf-lab
 EOF
 
 echo "/etc/hosts updated:"
-getent hosts "$PARTNER_HOST" "$EXTERNAL_HOST"
+getent hosts "$PARTNER_HOST" "$EXTERNAL_HOST" "$INTERNAL_HOST"

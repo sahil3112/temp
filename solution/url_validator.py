@@ -31,6 +31,20 @@ BLOCKED_NETWORKS = [
 class URLValidationError(ValueError):
     """Raised when a user-supplied URL is not safe to fetch."""
 
+def _resolve(hostname: str, port: int) -> set:
+    try:
+        infos = socket.getaddrinfo(hostname, port, proto=socket.IPPROTO_TCP)
+    except socket.gaierror:
+        raise URLValidationError("Host could not be resolved") from None
+    return {info[4][0].split("%")[0] for info in infos}
+
+
+def _is_blocked(address: str) -> bool:
+    ip = ipaddress.ip_address(address)
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return any(ip in network for network in BLOCKED_NETWORKS)
+
 
 def validate_url(url: str) -> None:
     if not url.isascii() or not url.isprintable() or " " in url or "\\" in url:
@@ -52,18 +66,3 @@ def validate_url(url: str) -> None:
     for address in _resolve(hostname, port):
         if _is_blocked(address):
             raise URLValidationError("Host resolves to a blocked internal address")
-
-
-def _resolve(hostname: str, port: int) -> set:
-    try:
-        infos = socket.getaddrinfo(hostname, port, proto=socket.IPPROTO_TCP)
-    except socket.gaierror:
-        raise URLValidationError("Host could not be resolved") from None
-    return {info[4][0].split("%")[0] for info in infos}  # drop any IPv6 zone id
-
-
-def _is_blocked(address: str) -> bool:
-    ip = ipaddress.ip_address(address)
-    if ip.version == 6 and ip.ipv4_mapped:  # ::ffff:127.0.0.1 is really 127.0.0.1
-        ip = ip.ipv4_mapped
-    return any(ip in network for network in BLOCKED_NETWORKS)
