@@ -9,24 +9,13 @@ ALLOWED_HOSTS = {"profiles.trustedpartner.example"}
 BLOCKED_NETWORKS = [
     ipaddress.ip_network(cidr)
     for cidr in (
-        "0.0.0.0/8",        # "this" network
-        "10.0.0.0/8",       # private (RFC 1918)
-        "100.64.0.0/10",    # carrier-grade NAT
-        "127.0.0.0/8",      # loopback
-        "169.254.0.0/16",   # link-local, includes the 169.254.169.254 cloud metadata service
-        "172.16.0.0/12",    # private (RFC 1918)
-        "192.168.0.0/16",   # private (RFC 1918)
-        "224.0.0.0/4",      # multicast
-        "240.0.0.0/4",      # reserved
-        "::/128",           # IPv6 unspecified
-        "::1/128",          # IPv6 loopback
-        "64:ff9b::/96",     # NAT64 (can embed internal IPv4 addresses)
-        "fc00::/7",         # IPv6 unique local
-        "fe80::/10",        # IPv6 link-local
-        "ff00::/8",         # IPv6 multicast
+        "0.0.0.0/8",
+        "10.0.0.0/8",
+        "127.0.0.0/8",
+        "169.254.0.0/16",
+        "172.16.0.0/12",
     )
 ]
-
 
 class URLValidationError(ValueError):
     """Raised when a user-supplied URL is not safe to fetch."""

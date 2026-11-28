@@ -1,4 +1,3 @@
-"""HTTP helper used by the "Import Profile via URL" feature."""
 import requests
 
 FETCH_TIMEOUT = 5  # seconds
@@ -9,7 +8,6 @@ class ProfileFetchError(Exception):
 
 
 def fetch_profile(url: str) -> dict:
-    """Download a JSON profile from `url` and return it as a dict."""
     try:
         response = requests.get(url, timeout=FETCH_TIMEOUT)
     except requests.exceptions.Timeout:
