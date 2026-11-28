@@ -7,6 +7,7 @@ APP_DIR="${1:-starter}"
 
 bash stop.sh >/dev/null
 mkdir -p logs
+grep -qs '^noproxy' ~/.curlrc || echo 'noproxy = "*"' >> ~/.curlrc
 
 nohup python3 services.py >logs/mock_services.log 2>&1 &
 (cd "$APP_DIR" && nohup python3 app.py >../logs/api.log 2>&1 &)

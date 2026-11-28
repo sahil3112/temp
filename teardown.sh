@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# Undo setup.sh and stop the services (run as root):  sudo bash teardown.sh
 set -uo pipefail
 cd "$(dirname "$0")"
 set -a; source lab.env; set +a

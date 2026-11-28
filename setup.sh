@@ -13,7 +13,6 @@ for ip in "$PARTNER_IP" "$EXTERNAL_IP"; do
   fi
 done
 
-# Replace any previous lab block so the script is safe to re-run.
 sed -i '/# BEGIN globomantics-ssrf-lab/,/# END globomantics-ssrf-lab/d' /etc/hosts
 cat >> /etc/hosts <<EOF
 # BEGIN globomantics-ssrf-lab
