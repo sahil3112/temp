@@ -5,7 +5,6 @@ set -a; source lab.env; set +a
 APP_DIR="${1:-starter}"
 [[ -f "$APP_DIR/app.py" ]] || { echo "No app.py in '$APP_DIR' (use 'starter' or 'solution')" >&2; exit 1; }
 
-bash stop.sh >/dev/null
 mkdir -p logs
 grep -qs '^noproxy' ~/.curlrc || echo 'noproxy = "*"' >> ~/.curlrc
 
